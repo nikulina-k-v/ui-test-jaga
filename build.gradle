@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+    id 'io.qameta.allure' version '4.1.0'
+}
+
+group = 'ru.lukit'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation("io.qameta.allure:allure-selenide:2.25.0") {
+        exclude group: 'com.codeborne'
+    }
+    testImplementation 'com.codeborne:selenide:7.10.1'
+}
+
+test {
+    useJUnitPlatform()
+}
