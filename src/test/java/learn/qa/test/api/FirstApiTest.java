@@ -1,14 +1,13 @@
 package learn.qa.test.api;
 
-import io.qameta.allure.Step;
 import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.http.ContentType;
-import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
+import static learn.qa.test.api.ApiAuthUtils.getToken;
 import static org.hamcrest.Matchers.equalTo;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -29,7 +28,7 @@ public class FirstApiTest {
     @Test
     public void test() {
         // 1. Получаем токен авторизации
-        String token = getToken();
+        String token = getToken(userMail, userPassword, backendUrl);
         // 2. Проверяем, что токен не пустой (базовая валидация)
         assertNotNull(token, "Токен не должен быть null");
 
@@ -48,22 +47,5 @@ public class FirstApiTest {
     }
 
 
-    @Step("API. Авторизация")
-    private String getToken() {
-        final String body = new JSONObject()
-                .put("mail", userMail)
-                .put("password", userPassword)
-                .toString();
-        return given()
-                .filter(new AllureRestAssured())
-                .baseUri(backendUrl)
-                .body(body)
-                .contentType(ContentType.JSON)
-                .expect()
-                .statusCode(200)
-                .when()
-                .post("/auth/login")
-                .jsonPath()
-                .getString("accessToken");
-    }
+
 }
