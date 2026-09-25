@@ -13,11 +13,11 @@ import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Selenide.$x;
 
 public class StartPage extends BasePage {
-    private SelenideElement loginField = $x("//input[@id='email']")
+    private final SelenideElement loginField = $x("//input[@id='email']")
             .as("Поле ввода логина");
-    private SelenideElement passwordField = $x("//input[@id='password']")
+    private final SelenideElement passwordField = $x("//input[@id='password']")
             .as("Поле ввода пароля");
-    private SelenideElement loginButton = $x("//button[@id='kc-login']")
+    private final SelenideElement loginButton = $x("//button[@id='kc-login']")
             .as("Кнопка Войти");
 
     public static StartPage openStartPage() {

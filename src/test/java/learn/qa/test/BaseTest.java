@@ -20,16 +20,16 @@ public class BaseTest {
                 .includeSelenideSteps(true)
         );
 
-        closeBsrowsers();
+        closeBrowsers();
         Configuration.browser = "chrome";
     }
 
     @AfterAll
     public void afterAll() {
-        closeBsrowsers();
+        closeBrowsers();
     }
 
-    private static void closeBsrowsers() {
+    private static void closeBrowsers() {
         while(WebDriverRunner.hasWebDriverStarted()) {
             Selenide.closeWebDriver();
         }
